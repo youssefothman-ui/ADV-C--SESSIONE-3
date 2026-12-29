@@ -238,6 +238,48 @@
                     Console.WriteLine("Queue is empty!");
                 #endregion
 
+                    #region EXR 6
+                    // Create Stack
+                    Stack<string> history = new Stack<string>();
+
+                    // 1. Push URLs
+                    history.Push("google.com");
+                    history.Push("github.com");
+                    history.Push("stackoverflow.com");
+                    history.Push("youtube.com");
+                    history.Push("claude.ai");
+
+                    // 2. Peek current page
+                    Console.WriteLine("Current Page: " + history.Peek());
+
+                    // 3. Press back 3 times
+                    for (int i = 0; i < 3; i++)
+                    {
+                        string page = history.Pop();
+
+                        Console.WriteLine("Leaving: " + page);
+                    }
+
+                    // 4. Current page after going back
+                    Console.WriteLine("Current Page: " + history.Peek());
+
+                    // 5. TryPop on empty stack
+                    // Empty the remaining stack first
+                    while (history.Count > 0)
+                    {
+                        history.Pop();
+                    }
+
+                    if (history.TryPop(out string lastPage))
+                    {
+                        Console.WriteLine("Page: " + lastPage);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Stack is empty!");
+                    #endregion
+
+                    }
                 }
             }
         }
