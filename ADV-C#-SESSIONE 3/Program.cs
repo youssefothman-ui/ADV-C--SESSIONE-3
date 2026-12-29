@@ -91,6 +91,55 @@
                 Console.WriteLine(player.Key + " = " + player.Value);
             #endregion
 
+                #region EXR 3
+
+                // 1. Create phone book
+                Dictionary<string, string> contacts =
+                    new Dictionary<string, string>()
+                {
+            { "Ahmed", "01011111111" },
+            { "Sara", "01022222222" },
+            { "Ali", "01033333333" },
+            { "Mona", "01044444444" }
+                };
+
+                // 2. Add or update using []
+                contacts["Omar"] = "01055555555";
+
+                // 3. Add duplicate using Add()
+                try
+                {
+                    contacts.Add("Ahmed", "01099999999");
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine("Error: " + ex.Message);
+                }
+
+                // 4. TryAdd duplicate
+                bool result = contacts.TryAdd("Ahmed", "01088888888");
+
+                Console.WriteLine("TryAdd succeeded: " + result);
+
+                // 5. Search for contact that doesn't exist
+                Console.WriteLine("Contains John: " +
+                    contacts.ContainsKey("John"));
+
+                // 6. Get contact with fallback
+                string phone = contacts.GetValueOrDefault(
+                    "John", "Not Found");
+
+                Console.WriteLine("John's Phone: " + phone);
+
+                // 7. Print all keys
+                Console.WriteLine("Names: " +
+                    string.Join(", ", contacts.Keys));
+
+                // Print all values
+                Console.WriteLine("Numbers: " +
+                    string.Join(", ", contacts.Values));
+                #endregion
+
             }
         }
     }
