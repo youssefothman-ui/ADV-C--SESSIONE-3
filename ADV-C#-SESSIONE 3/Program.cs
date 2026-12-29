@@ -194,6 +194,51 @@
                     smallSet.IsSubsetOf(setA));
                 #endregion
 
+
+                #region EXR 5
+
+                // Create Queue
+                Queue<string> printer = new Queue<string>();
+
+                // Add 5 documents
+                printer.Enqueue("Report.pdf");
+                printer.Enqueue("Invoice.pdf");
+                printer.Enqueue("Letter.docx");
+                printer.Enqueue("Resume.pdf");
+                printer.Enqueue("Photo.jpg");
+
+                // 1. Print queue and count
+                Console.WriteLine("Printer Queue:");
+
+                foreach (string document in printer)
+                {
+                    Console.WriteLine(document);
+                }
+
+                Console.WriteLine("Count: " + printer.Count);
+
+                // 2. Peek
+                Console.WriteLine("Next Document: " + printer.Peek());
+
+                // 3. Process queue
+                while (printer.Count > 0)
+                {
+                    string document = printer.Dequeue();
+
+                    Console.WriteLine("Printing: " + document);
+                }
+
+                // 4. TryDequeue on empty queue
+                if (printer.TryDequeue(out string nextDocument))
+                {
+                    Console.WriteLine("Printing: " + nextDocument);
+                }
+                else
+                {
+                    Console.WriteLine("Queue is empty!");
+                #endregion
+
+                }
             }
         }
     }
