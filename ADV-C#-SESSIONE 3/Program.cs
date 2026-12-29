@@ -47,6 +47,51 @@
             Console.WriteLine(string.Join(", ", messages));
             #endregion
 
+
+            #region EXR 2
+
+            SortedDictionary<int, string> players =
+           new SortedDictionary<int, string>();
+
+            // 1. Add players
+            players.Add(500, "Ahmed");
+            players.Add(200, "Sara");
+            players.Add(800, "Ali");
+            players.Add(350, "Mona");
+
+            // 2. Print all entries
+            Console.WriteLine("Leaderboard:");
+
+            foreach (var player in players)
+            {
+                Console.WriteLine(player.Key + " = " + player.Value);
+            }
+
+            // 3. First key and value
+            Console.WriteLine("First Key: " + players.First().Key);
+            Console.WriteLine("First Value: " + players.First().Value);
+
+            // 4. Check if score 500 exists
+            Console.WriteLine("Score 500 exists: " +
+                players.ContainsKey(500));
+
+            // 5. Safely get player with score 999
+            if (players.TryGetValue(999, out string name))
+                Console.WriteLine("Player: " + name);
+            else
+                Console.WriteLine("Player not found");
+
+            // 6. Remove score 200
+            players.Remove(200);
+
+            Console.WriteLine("Updated Leaderboard:");
+
+            foreach (var player in players)
+            {
+                Console.WriteLine(player.Key + " = " + player.Value);
+            #endregion
+
+            }
         }
     }
 }
