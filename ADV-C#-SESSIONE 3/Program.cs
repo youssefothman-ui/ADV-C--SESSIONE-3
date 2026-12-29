@@ -140,6 +140,60 @@
                     string.Join(", ", contacts.Values));
                 #endregion
 
+
+                #region EXR 4
+
+
+                // 1. Create case-insensitive HashSet
+                HashSet<string> emails =
+                    new HashSet<string>(
+                        StringComparer.OrdinalIgnoreCase);
+
+                // 2. Add emails
+                emails.Add("ahmed@test.com");
+                emails.Add("AHMED@test.com");
+                emails.Add("sara@test.com");
+                emails.Add("Sara@Test.Com");
+
+                // 3. Print Count
+                Console.WriteLine("Email Count: " + emails.Count);
+
+                // 4. Create two sets
+                HashSet<int> setA = new HashSet<int>
+        { 1, 2, 3, 4, 5 };
+
+                HashSet<int> setB = new HashSet<int>
+        { 4, 5, 6, 7, 8 };
+
+                // UnionWith
+                HashSet<int> union = new HashSet<int>(setA);
+                union.UnionWith(setB);
+
+                Console.WriteLine("Union: " +
+                    string.Join(", ", union));
+
+                // IntersectWith
+                HashSet<int> intersection = new HashSet<int>(setA);
+                intersection.IntersectWith(setB);
+
+                Console.WriteLine("Intersection: " +
+                    string.Join(", ", intersection));
+
+                // ExceptWith
+                HashSet<int> difference = new HashSet<int>(setA);
+                difference.ExceptWith(setB);
+
+                Console.WriteLine("Difference: " +
+                    string.Join(", ", difference));
+
+                // 6. IsSubsetOf
+                HashSet<int> smallSet = new HashSet<int>
+        { 1, 2 };
+
+                Console.WriteLine("Is Subset: " +
+                    smallSet.IsSubsetOf(setA));
+                #endregion
+
             }
         }
     }
